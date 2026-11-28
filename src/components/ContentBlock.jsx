@@ -5,6 +5,11 @@ import { Icons } from './Icons'
 import InteractiveBlock from './InteractiveBlock'
 import { ReliabilityBadge, EvidenceDetail } from './MysteryBits'
 import { gradeLocally } from '../lib/testmode'
+import { isMysteryType } from '../lib/copy'
+
+// Mordgåtor och barndeckare räknar inte poäng, så de visas inte för spelaren.
+const pointsText = (asgn, pts) => isMysteryType(asgn.type) ? '' : ` +${pts} poäng`
+const pointsSuffix = (asgn, pts) => isMysteryType(asgn.type) ? '' : ` · ${pts} poäng`
 
 // Länkar från admin: http(s), mailto: och tel: visas, utan protokoll läggs
 // https:// till. Andra protokoll (javascript:, data: …) visas inte.
@@ -270,7 +275,7 @@ function SolutionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
         ? false : undefined
       onAnswer({ solution_text: text.trim(), is_correct: isCorrect, points: data.points_earned })
       if (asgn.grading_mode === 'auto') {
-        if (isCorrect === true) showToast(`✓ Rätt! +${data.points_earned} poäng`, 'correct')
+        if (isCorrect === true) showToast(`✓ Rätt!${pointsText(asgn, data.points_earned)}`, 'correct')
         else if (isCorrect === false) { showToast('✗ Inte rätt – försök igen', 'wrong'); setText('') }
         else showToast('Svar registrerat', 'info')
       } else {
@@ -317,7 +322,7 @@ function SolutionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
           <div style={{ fontSize: 13, color: 'var(--text2)', textAlign: 'center' }}>
             {ans.pending ? '⏳ Sparat – skickas när du får täckning'
               : asgn.grading_mode === 'auto'
-              ? ans.is_correct === true ? `✓ Rätt · ${ans.points} poäng`
+              ? ans.is_correct === true ? `✓ Rätt${pointsSuffix(asgn, ans.points)}`
               : ans.is_correct === false ? '✗ Fel svar'
               : 'Svar registrerat'
               : 'Svar registrerat'}
@@ -371,7 +376,7 @@ function QuestionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
         ? false : undefined
       onAnswer({ chosen: sel, is_correct: isCorrect, correct_option: data.correct_option ?? null, points: data.points_earned, explanation: data.explanation ?? null })
       if (asgn.grading_mode === 'auto') {
-        if (isCorrect === true) showToast(`✓ Rätt! +${data.points_earned} poäng`, 'correct')
+        if (isCorrect === true) showToast(`✓ Rätt!${pointsText(asgn, data.points_earned)}`, 'correct')
         else if (isCorrect === false) showToast('✗ Fel svar', 'wrong')
         else showToast('Svar registrerat', 'info')
       } else {
@@ -424,7 +429,7 @@ function QuestionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
         <div style={{ marginTop: 10, fontSize: 13, color: 'var(--text2)', textAlign: 'center' }}>
           {ans.pending ? '⏳ Sparat – skickas när du får täckning'
             : asgn.grading_mode === 'auto'
-            ? ans.is_correct === true ? `✓ Rätt · ${ans.points} poäng`
+            ? ans.is_correct === true ? `✓ Rätt${pointsSuffix(asgn, ans.points)}`
             : ans.is_correct === false ? '✗ Fel svar'
             : 'Svar registrerat'
             : 'Svar registrerat'}
