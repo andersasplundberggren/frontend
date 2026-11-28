@@ -1,20 +1,75 @@
 name: Deploy frontend
 
+# Testerna körs vid push till alla grenar; deploy sker bara från main.
 on:
   push:
     branches:
-      - main
+      - '**'
 
 # Jobbet behöver bara läsa repot.
 permissions:
   contents: read
 
 concurrency:
-  group: production-deploy
-  cancel-in-progress: true
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Testerna finns i det privata backend-repot. De hämtas med en deploynyckel
+  # som bara kan läsa det repot (hemligheten BACKEND_DEPLOY_KEY).
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: test
+        ports:
+          - 3399:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - name: Hämta spelarappen
+        uses: actions/checkout@v4
+        with:
+          path: frontend
+
+      - name: Hämta backend och testerna
+        uses: actions/checkout@v4
+        with:
+          repository: andersasplundberggren/paplats
+          ssh-key: ${{ secrets.BACKEND_DEPLOY_KEY }}
+          path: backend
+
+      - name: Node 22 (samma som servern)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Installera paket
+        run: |
+          npm ci --prefix frontend
+          npm ci --prefix backend
+
+      - name: Installera testwebbläsaren
+        working-directory: backend
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: End-to-end-tester
+        working-directory: backend
+        env:
+          FRONTEND_DIR: ${{ github.workspace }}/frontend
+        run: npm run test:e2e
+
   build-and-deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
