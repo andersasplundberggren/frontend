@@ -222,7 +222,7 @@ export default function CodeScreen({ onLoad, existing, hasSess, onResume, onRese
             borderRadius: 16, padding: 16, marginBottom: 12,
           }}>
             <div style={{ marginBottom: 12 }}>
-              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: '#64748b', marginBottom: 6 }}>ÅTKOMSTKOD</label>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: '#94a3b8', marginBottom: 6 }} htmlFor="pp-code">Åtkomstkod</label>
               <input
                 style={{
                   width: '100%', padding: '13px 14px', borderRadius: 10,
@@ -231,6 +231,7 @@ export default function CodeScreen({ onLoad, existing, hasSess, onResume, onRese
                   textAlign: 'center', outline: 'none', fontFamily: 'inherit',
                   boxSizing: 'border-box',
                 }}
+                id="pp-code"
                 type="text"
                 value={code}
                 onChange={e => { setCode(e.target.value.toUpperCase()); setError('') }}
@@ -242,8 +243,8 @@ export default function CodeScreen({ onLoad, existing, hasSess, onResume, onRese
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: '#64748b', marginBottom: 2 }}>
-                NAMN <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0, color: '#475569' }}>— valfritt</span>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: '#94a3b8', marginBottom: 2 }} htmlFor="pp-name">
+                Namn <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0, color: '#94a3b8' }}>— valfritt</span>
               </label>
               <input
                 style={{
@@ -252,6 +253,7 @@ export default function CodeScreen({ onLoad, existing, hasSess, onResume, onRese
                   color: 'white', fontSize: 15, outline: 'none', fontFamily: 'inherit',
                   boxSizing: 'border-box',
                 }}
+                id="pp-name"
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
