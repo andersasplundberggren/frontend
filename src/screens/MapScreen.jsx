@@ -388,12 +388,12 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
 
       {/* Map controls */}
       <div className="map-ctrls">
-        <button className="map-ctrl" onClick={() => pos && getMap()?.flyTo({ center: [pos.lng, pos.lat], zoom: 16, duration: 600 })}><Icons.Aim /></button>
-        <button className="map-ctrl" onClick={() => getMap()?.zoomIn()}><Icons.Plus /></button>
-        <button className="map-ctrl" onClick={() => getMap()?.zoomOut()}><Icons.Minus /></button>
-        <button className="map-ctrl" onClick={() => setDark(d => !d)}>{dark ? <Icons.Sun /> : <Icons.Moon />}</button>
-        <button className="map-ctrl" onClick={() => setIntro(true)}><Icons.Info /></button>
-        <button className={`map-ctrl${panel === 'settings' ? ' active' : ''}`} onClick={() => setPanel(p => p === 'settings' ? null : 'settings')}><Icons.Settings /></button>
+        <button className="map-ctrl" aria-label="Visa min position" onClick={() => pos && getMap()?.flyTo({ center: [pos.lng, pos.lat], zoom: 16, duration: 600 })}><Icons.Aim /></button>
+        <button className="map-ctrl" aria-label="Zooma in" onClick={() => getMap()?.zoomIn()}><Icons.Plus /></button>
+        <button className="map-ctrl" aria-label="Zooma ut" onClick={() => getMap()?.zoomOut()}><Icons.Minus /></button>
+        <button className="map-ctrl" aria-label="Mörkt läge" aria-pressed={dark} onClick={() => setDark(d => !d)}>{dark ? <Icons.Sun /> : <Icons.Moon />}</button>
+        <button className="map-ctrl" aria-label="Om uppdraget" onClick={() => setIntro(true)}><Icons.Info /></button>
+        <button className={`map-ctrl${panel === 'settings' ? ' active' : ''}`} aria-label="Kartinställningar" aria-expanded={panel === 'settings'} onClick={() => setPanel(p => p === 'settings' ? null : 'settings')}><Icons.Settings /></button>
       </div>
 
       {/* Intro sheet */}
