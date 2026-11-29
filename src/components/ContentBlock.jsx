@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { ZoomImage, Lightbox } from './Zoom'
 import { apiFetch } from '../lib/api'
 import { showToast } from '../lib/toast'
@@ -29,6 +29,59 @@ async function submitAnswer(sess, b, body) {
   return raw.data ?? raw
 }
 
+// Textversion av ett ljud- eller videoklipp, för den som inte kan höra
+// (WCAG 1.2.1). Visas hopfälld under spelaren.
+function Transcript({ text }) {
+  if (!text) return null
+  return (
+    <details className="transcript">
+      <summary>Visa textversion</summary>
+      <div>{text}</div>
+    </details>
+  )
+}
+
+// Video med undertexter (WebVTT från admin, WCAG 1.2.2). Undertexterna
+// ligger direkt i en data-adress, så att de fungerar oavsett var videon ligger.
+function VideoBlock({ b }) {
+  const captionsUrl = useMemo(
+    () => (b.media_captions ? 'data:text/vtt;charset=utf-8,' + encodeURIComponent(b.media_captions) : null),
+    [b.media_captions]
+  )
+  return (
+    <div className="block">
+      {b.title && <div style={{ fontSize: 13, color: 'var(--text2)', marginBottom: 6 }}>{b.title}</div>}
+      <video
+        src={b.media_url}
+        controls
+        playsInline
+        preload="metadata"
+        aria-label={b.title || 'Video'}
+        style={{ width: '100%', borderRadius: 10, display: 'block', background: '#000', maxHeight: 320 }}
+      >
+        {captionsUrl && <track kind="captions" src={captionsUrl} srcLang="sv" label="Svenska" default />}
+      </video>
+      <Transcript text={b.media_transcript} />
+    </div>
+  )
+}
+
+function AudioBlock({ b }) {
+  return (
+    <div className="block" style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: 14 }}>
+      {b.title && <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 10 }}>{b.title}</div>}
+      <audio
+        src={b.media_url}
+        controls
+        preload="metadata"
+        aria-label={b.title || 'Ljud'}
+        style={{ width: '100%' }}
+      />
+      <Transcript text={b.media_transcript} />
+    </div>
+  )
+}
+
 export default function ContentBlock({ block: b, asgn, sess, placeId, answer: ans, onAnswer, canAnswer, revealedClues, onRevealClue }) {
   const [zoomedSrc, setZoomedSrc] = useState(null)
 
@@ -55,31 +108,10 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
         ) : null
 
       case 'video':
-        return b.media_url ? (
-          <div className="block">
-            {b.title && <div style={{ fontSize: 13, color: 'var(--text2)', marginBottom: 6 }}>{b.title}</div>}
-            <video
-              src={b.media_url}
-              controls
-              playsInline
-              preload="metadata"
-              style={{ width: '100%', borderRadius: 10, display: 'block', background: '#000', maxHeight: 320 }}
-            />
-          </div>
-        ) : null
+        return b.media_url ? <VideoBlock b={b} /> : null
 
       case 'audio':
-        return b.media_url ? (
-          <div className="block" style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: 14 }}>
-            {b.title && <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 10 }}>{b.title}</div>}
-            <audio
-              src={b.media_url}
-              controls
-              preload="metadata"
-              style={{ width: '100%' }}
-            />
-          </div>
-        ) : null
+        return b.media_url ? <AudioBlock b={b} /> : null
 
       case 'question':
         return <QuestionBlock b={b} asgn={asgn} sess={sess} placeId={placeId} ans={ans} onAnswer={onAnswer} canAnswer={canAnswer} />
