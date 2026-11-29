@@ -145,19 +145,19 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14 }}>
               {suspectImg
                 ? <ZoomImage src={suspectImg} alt={b.suspect_name} style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onZoom={() => setZoomedSrc(suspectImg)} />
-                : <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(220,38,38,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 20, color: '#ef4444', flexShrink: 0 }}>{b.suspect_name?.[0] || '?'}</div>
+                : <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(220,38,38,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 20, color: 'var(--red-text)', flexShrink: 0 }}>{b.suspect_name?.[0] || '?'}</div>
               }
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 16 }}>{b.suspect_name}</div>
                 {b.suspect_role && <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 2 }}>{b.suspect_role}</div>}
               </div>
-              <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 8px', borderRadius: 6, background: 'rgba(220,38,38,.15)', color: '#ef4444', flexShrink: 0 }}>Misstänkt</span>
+              <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 8px', borderRadius: 6, background: 'rgba(220,38,38,.15)', color: 'var(--red-text)', flexShrink: 0 }}>Misstänkt</span>
             </div>
             {(b.suspect_motive || b.suspect_alibi) && (
               <div style={{ borderTop: '1px solid rgba(220,38,38,.15)', padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {b.suspect_motive && (
                   <div>
-                    <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: '#ef4444', marginBottom: 2 }}>Motiv</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--red-text)', marginBottom: 2 }}>Motiv</div>
                     <div style={{ fontSize: 14, color: 'var(--text2)', fontStyle: 'italic' }}>{b.suspect_motive}</div>
                   </div>
                 )}
@@ -209,15 +209,15 @@ function ClueBlock({ b, maxClues, revealedClues, onReveal }) {
   return (
     <div className="block" style={{ background: 'rgba(217,119,6,.08)', border: '1px solid rgba(217,119,6,.3)', borderRadius: 10, padding: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: isRevealed ? 6 : 0 }}>
-        <div style={{ fontWeight: 600, fontSize: 13, color: '#d97706' }}>💡 {b.title || 'Ledtråd'}</div>
+        <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--yellow-text)' }}>💡 {b.title || 'Ledtråd'}</div>
         {cluesLeft !== null && !isRevealed && (
-          <span style={{ fontSize: 11, color: '#d97706', opacity: 0.7 }}>{cluesLeft} kvar</span>
+          <span style={{ fontSize: 11, color: 'var(--yellow-text)', opacity: 0.7 }}>{cluesLeft} kvar</span>
         )}
       </div>
       {isRevealed
         ? b.body && <div style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6 }}>{b.body}</div>
         : atLimit
-          ? <div style={{ marginTop: 8, padding: '7px 12px', background: 'rgba(217,119,6,.1)', borderRadius: 8, fontSize: 13, color: '#d97706', textAlign: 'center' }}>
+          ? <div style={{ marginTop: 8, padding: '7px 12px', background: 'rgba(217,119,6,.1)', borderRadius: 8, fontSize: 13, color: 'var(--yellow-text)', textAlign: 'center' }}>
               Inga fler ledtrådar kvar
             </div>
           : <button
@@ -225,7 +225,7 @@ function ClueBlock({ b, maxClues, revealedClues, onReveal }) {
               style={{
                 marginTop: 10, width: '100%', padding: '8px 0',
                 background: 'rgba(217,119,6,.15)', border: '1px solid rgba(217,119,6,.4)',
-                borderRadius: 8, color: '#d97706', fontWeight: 600, fontSize: 13,
+                borderRadius: 8, color: 'var(--yellow-text)', fontWeight: 600, fontSize: 13,
                 cursor: 'pointer', fontFamily: 'inherit',
               }}
             >
@@ -279,13 +279,13 @@ function SolutionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
     <div className="block card">
       {b.title && <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 6 }}>{b.title}</div>}
       {wrong && (
-        <div style={{ padding: '8px 12px', borderRadius: 8, marginBottom: 10, fontSize: 13, background: 'rgba(239,68,68,.08)', border: '1px solid rgba(239,68,68,.3)', color: '#ef4444' }}>
+        <div style={{ padding: '8px 12px', borderRadius: 8, marginBottom: 10, fontSize: 13, background: 'rgba(239,68,68,.08)', border: '1px solid rgba(239,68,68,.3)', color: 'var(--red-text)' }}>
           ✗ "{ans.solution_text}" var inte rätt – försök igen.
         </div>
       )}
       {b.body && <div style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6, marginBottom: 12 }}>{b.body}</div>}
       {b.solution_hint && (
-        <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(217,119,6,.08)', border: '1px solid rgba(217,119,6,.3)', marginBottom: 12, fontSize: 13, color: '#d97706' }}>
+        <div style={{ padding: '8px 12px', borderRadius: 8, background: 'rgba(217,119,6,.08)', border: '1px solid rgba(217,119,6,.3)', marginBottom: 12, fontSize: 13, color: 'var(--yellow-text)' }}>
           💡 Ledtråd: {b.solution_hint}
         </div>
       )}
@@ -295,7 +295,7 @@ function SolutionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
             padding: '8px 12px', borderRadius: 8, marginBottom: 8, fontSize: 14,
             background: ans.is_correct === true ? 'rgba(34,197,94,.08)' : ans.is_correct === false ? 'rgba(239,68,68,.08)' : 'var(--bg3)',
             border: `1px solid ${ans.is_correct === true ? 'rgba(34,197,94,.3)' : ans.is_correct === false ? 'rgba(239,68,68,.3)' : 'var(--border)'}`,
-            color: ans.is_correct === true ? 'var(--green)' : ans.is_correct === false ? '#ef4444' : 'var(--text)',
+            color: ans.is_correct === true ? 'var(--green-text)' : ans.is_correct === false ? 'var(--red-text)' : 'var(--text)',
           }}>
             {ans.solution_text}
           </div>

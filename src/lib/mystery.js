@@ -14,9 +14,9 @@ export function findCulprit(suspects) {
 
 // Tillförlitlighet på vittnen – samma värden som admin sparar.
 const RELIABILITY = {
-  reliable:   { label: 'Pålitlig',    color: '#16a34a', bg: 'rgba(22,163,74,.12)' },
-  uncertain:  { label: 'Osäker',      color: '#a78bfa', bg: 'rgba(139,92,246,.15)' },
-  suspicious: { label: 'Misstänksam', color: '#ef4444', bg: 'rgba(220,38,38,.15)' },
+  reliable:   { label: 'Pålitlig',    color: 'var(--green-text)', bg: 'rgba(22,163,74,.12)' },
+  uncertain:  { label: 'Osäker',      color: 'var(--purple-text)', bg: 'rgba(139,92,246,.15)' },
+  suspicious: { label: 'Misstänksam', color: 'var(--red-text)', bg: 'rgba(220,38,38,.15)' },
 }
 
 export function reliabilityInfo(value) {

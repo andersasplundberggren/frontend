@@ -131,7 +131,7 @@ function SuspectAvatar({ b, size }) {
       width: size, height: size, borderRadius: '50%',
       background: 'rgba(220,38,38,.15)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontWeight: 700, fontSize: size * 0.35, color: '#ef4444', flexShrink: 0,
+      fontWeight: 700, fontSize: size * 0.35, color: 'var(--red-text)', flexShrink: 0,
     }}>
       {b.suspect_name?.[0] || '?'}
     </div>

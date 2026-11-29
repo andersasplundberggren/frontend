@@ -122,7 +122,7 @@ export default function DoneScreen({ asgn, sess, prog, guess, onGuess, onReset, 
               <div style={{
                 padding: '8px 12px', borderRadius: 8, marginBottom: 10, fontSize: 14, fontWeight: 600,
                 background: guess.is_correct ? 'rgba(34,197,94,.1)' : T.wrongIsError ? 'rgba(239,68,68,.1)' : 'rgba(249,115,22,.08)',
-                color: guess.is_correct ? 'var(--green)' : T.wrongIsError ? '#ef4444' : 'var(--accent)',
+                color: guess.is_correct ? 'var(--green-text)' : T.wrongIsError ? 'var(--red-text)' : 'var(--accent-text)',
                 border: `1px solid ${guess.is_correct ? 'rgba(34,197,94,.3)' : T.wrongIsError ? 'rgba(239,68,68,.3)' : 'rgba(249,115,22,.3)'}`,
               }}>
                 {guess.is_correct ? T.doneRight : T.doneWrong(guess.suspect_name)}
@@ -135,7 +135,7 @@ export default function DoneScreen({ asgn, sess, prog, guess, onGuess, onReset, 
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: 16 }}>
                 {culpritBlock?.suspect_image_url
                   ? <img src={culpritBlock.suspect_image_url} alt={culprit.culprit_name} style={{ width: 56, height: 56, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
-                  : <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(220,38,38,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 700, color: '#ef4444', flexShrink: 0 }}>{culprit.culprit_name?.[0] || '?'}</div>
+                  : <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(220,38,38,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 700, color: 'var(--red-text)', flexShrink: 0 }}>{culprit.culprit_name?.[0] || '?'}</div>
                 }
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 18 }}>{culprit.culprit_name}</div>
@@ -144,7 +144,7 @@ export default function DoneScreen({ asgn, sess, prog, guess, onGuess, onReset, 
               </div>
               {culprit.explanation && (
                 <div style={{ borderTop: '1px solid rgba(220,38,38,.15)', padding: '12px 16px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: '#ef4444', marginBottom: 6 }}>Förklaring</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--red-text)', marginBottom: 6 }}>Förklaring</div>
                   <div style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.7, fontStyle: 'italic' }}>{culprit.explanation}</div>
                 </div>
               )}

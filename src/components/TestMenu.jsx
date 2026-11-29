@@ -40,7 +40,7 @@ export default function TestMenu({ mode, setMode, onVisitAll, onRestart, onExit,
           <button className="btn btn-secondary btn-block" style={{ marginBottom: 8 }} onClick={onRestart}>
             ↺ Börja om testet
           </button>
-          <button className="btn btn-secondary btn-block" style={{ color: '#ef4444' }} onClick={onExit}>
+          <button className="btn btn-secondary btn-block" style={{ color: 'var(--red-text)' }} onClick={onExit}>
             Avsluta testläget
           </button>
         </div>

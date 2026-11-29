@@ -377,7 +377,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
           {timeLeft !== null ? (
             <div className="hud-name" style={{
               fontWeight: 700, fontVariantNumeric: 'tabular-nums',
-              color: timeLeft < 30 ? '#ef4444' : timeLeft < 120 ? '#f97316' : 'var(--text2)',
+              color: timeLeft < 30 ? 'var(--red-text)' : timeLeft < 120 ? 'var(--accent-text)' : 'var(--text2)',
             }}>
               ⏱ {fmtTimer(timeLeft)}
             </div>

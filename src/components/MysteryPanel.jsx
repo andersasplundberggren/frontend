@@ -175,7 +175,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                   return (
                     <div key={b.id} style={{ margin: '0 16px 10px', background: 'rgba(217,119,6,.08)', border: '1px solid rgba(217,119,6,.3)', borderRadius: 10, padding: 14 }}>
                       <div style={{ fontSize: 11, color: 'var(--text2)', marginBottom: 6 }}>Från: {b.placeTitle}</div>
-                      <div style={{ fontWeight: 600, fontSize: 13, color: '#d97706', marginBottom: shown ? 6 : 0 }}>💡 {b.title || 'Ledtråd'}</div>
+                      <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--yellow-text)', marginBottom: shown ? 6 : 0 }}>💡 {b.title || 'Ledtråd'}</div>
                       {shown
                         ? b.body && <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>{b.body}</div>
                         : canReveal
@@ -185,7 +185,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                               style={{
                                 marginTop: 10, width: '100%', padding: '8px 0',
                                 background: 'rgba(217,119,6,.15)', border: '1px solid rgba(217,119,6,.4)',
-                                borderRadius: 8, color: '#d97706', fontWeight: 600, fontSize: 13,
+                                borderRadius: 8, color: 'var(--yellow-text)', fontWeight: 600, fontSize: 13,
                                 cursor: 'pointer', fontFamily: 'inherit',
                               }}
                             >
@@ -193,7 +193,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                             </button>
                           )
                           : (
-                            <div style={{ marginTop: 8, padding: '7px 12px', background: 'rgba(217,119,6,.1)', borderRadius: 8, fontSize: 13, color: '#d97706', textAlign: 'center' }}>
+                            <div style={{ marginTop: 8, padding: '7px 12px', background: 'rgba(217,119,6,.1)', borderRadius: 8, fontSize: 13, color: 'var(--yellow-text)', textAlign: 'center' }}>
                               Inga fler ledtrådar kvar
                             </div>
                           )
@@ -219,7 +219,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                 <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                   {b.suspect_image_url
                     ? <ZoomImage src={b.suspect_image_url} alt={b.suspect_name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onZoom={() => setZoomedSrc(b.suspect_image_url)} />
-                    : <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(220,38,38,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18, color: '#ef4444', flexShrink: 0 }}>
+                    : <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(220,38,38,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18, color: 'var(--red-text)', flexShrink: 0 }}>
                         {b.suspect_name?.[0] || '?'}
                       </div>
                   }

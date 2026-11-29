@@ -53,7 +53,7 @@ export default function PlaceDetailPanel({ place, asgn, sess, prog, dist, unlock
           {d && <span>{fmtDist(d)} bort</span>}
         </div>
         {asgn.max_clues > 0 && visible.some(b => b.type === 'clue' && b.is_hidden) && (
-          <div style={{ padding: '6px 16px', background: 'rgba(217,119,6,.06)', borderBottom: '1px solid rgba(217,119,6,.2)', fontSize: 12, color: '#d97706', display: 'flex', gap: 6, alignItems: 'center' }}>
+          <div style={{ padding: '6px 16px', background: 'rgba(217,119,6,.06)', borderBottom: '1px solid rgba(217,119,6,.2)', fontSize: 12, color: 'var(--yellow-text)', display: 'flex', gap: 6, alignItems: 'center' }}>
             💡 {Math.max(0, asgn.max_clues - (revealedClues?.size || 0))} av {asgn.max_clues} ledtrådar kvar
           </div>
         )}
