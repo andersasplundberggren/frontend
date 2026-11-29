@@ -69,8 +69,8 @@ export default function DoneScreen({ asgn, sess, prog, guess, onGuess, onReset, 
     <div className="screen" style={{ overflowY: 'auto' }}>
       {/* Header */}
       <div style={{
-        background: 'linear-gradient(135deg, var(--accent) 0%, #c2410c 100%)',
-        padding: '48px 24px 32px', textAlign: 'center', color: '#fff',
+        background: 'var(--accent-btn)',
+        padding: '48px 24px 32px', textAlign: 'center', color: 'var(--on-accent)',
       }}>
         <div style={{ fontSize: 56, marginBottom: 12 }}>{config.emoji}</div>
         <div style={{ fontWeight: 800, fontSize: 26, marginBottom: 6 }}>{allVisited ? config.labelDone : config.labelPartial}!</div>

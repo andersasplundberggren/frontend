@@ -443,8 +443,8 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
               onClick={onLeave}
               style={{
                 marginTop: 10, width: '100%', padding: '10px 0',
-                background: 'var(--accent)', border: 'none',
-                borderRadius: 10, color: '#fff',
+                background: 'var(--accent-btn)', border: 'none',
+                borderRadius: 10, color: 'var(--on-accent)',
                 fontWeight: 700, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit',
               }}
             >

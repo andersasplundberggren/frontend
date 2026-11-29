@@ -75,8 +75,8 @@ export default function IntroScreen({ asgn, name, onBack, onStart }) {
           <button
             style={{
               width: '100%', padding: '15px 0', borderRadius: 14, border: 'none',
-              background: loading ? 'rgba(249,115,22,0.5)' : 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
-              color: 'white', fontWeight: 800, fontSize: 17, cursor: loading ? 'default' : 'pointer',
+              background: loading ? 'rgba(251,146,60,0.6)' : 'var(--accent-btn)',
+              color: 'var(--on-accent)', fontWeight: 800, fontSize: 17, cursor: loading ? 'default' : 'pointer',
               fontFamily: 'inherit', marginBottom: 10,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               boxShadow: loading ? 'none' : '0 4px 20px rgba(249,115,22,0.35)',
@@ -86,7 +86,7 @@ export default function IntroScreen({ asgn, name, onBack, onStart }) {
           >
             {loading ? (
               <>
-                <div style={{ width: 18, height: 18, borderRadius: '50%', border: '2.5px solid rgba(255,255,255,.3)', borderTopColor: 'white', animation: 'spin .7s linear infinite' }} />
+                <div style={{ width: 18, height: 18, borderRadius: '50%', border: '2.5px solid rgba(28,25,23,.25)', borderTopColor: 'var(--on-accent)', animation: 'spin .7s linear infinite' }} />
                 Startar…
               </>
             ) : 'Starta uppdrag'}

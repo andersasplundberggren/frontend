@@ -114,7 +114,7 @@ export default function InstallPrompt({ installPromptRef }) {
                 onClick={installAndroid}
                 style={{
                   width: '100%', padding: '13px 0', borderRadius: 10, border: 'none',
-                  background: '#f97316', color: '#fff', fontWeight: 700,
+                  background: 'var(--accent-btn)', color: 'var(--on-accent)', fontWeight: 700,
                   fontSize: 15, cursor: 'pointer', marginBottom: 14,
                 }}
               >

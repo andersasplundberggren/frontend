@@ -16,6 +16,9 @@
   --red-text: #b91c1c;
   --yellow-text: #b45309;
   --purple-text: #6d28d9;
+  /* Orange knappar och ytor med text: mörk text på orange (6,2:1). */
+  --accent-btn: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  --on-accent: #1c1917;
   --radius: 12px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -163,7 +166,7 @@ html, body {
   cursor: pointer; color: var(--text);
 }
 .map-ctrl svg { width: 18px; height: 18px; }
-.map-ctrl.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.map-ctrl.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 /* Map summary */
 .map-summary {
@@ -294,8 +297,8 @@ html, body {
   border: none; font-family: inherit; font-weight: 600; font-size: 15px;
   cursor: pointer; transition: all .12s;
 }
-.btn-primary   { background: var(--blue); color: white; }
-.btn-accent    { background: var(--accent); color: white; }
+.btn-primary   { background: #2563eb; color: white; }
+.btn-accent    { background: var(--accent-btn); color: var(--on-accent); }
 .btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
 .btn-danger    { background: var(--red); color: white; }
 .btn-block     { width: 100%; }
@@ -375,6 +378,6 @@ html, body {
   animation: fadeD .25s ease; pointer-events: none;
 }
 @keyframes fadeD { from { transform: translateY(-100%); } to { transform: translateY(0); } }
-.toast-correct { background: var(--green); color: white; }
+.toast-correct { background: #15803d; color: white; }
 .toast-wrong   { background: var(--red); color: white; }
 .toast-info    { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); }

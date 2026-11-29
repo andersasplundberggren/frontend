@@ -238,7 +238,7 @@ export default function App() {
                 onClick={() => { bcRef.current?.postMessage('takeover'); setDupTab(false) }}
                 style={{
                   flex: 1, padding: '12px 0', borderRadius: 10, border: 'none',
-                  background: '#f97316', color: '#fff', fontWeight: 700,
+                  background: 'var(--accent-btn)', color: 'var(--on-accent)', fontWeight: 700,
                   fontSize: 15, cursor: 'pointer'
                 }}
               >
