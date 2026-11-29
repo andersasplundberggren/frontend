@@ -92,11 +92,11 @@ export default function DoneScreen({ asgn, sess, prog, guess, onGuess, onReset, 
                 <div className="stat-lbl">Svar</div>
               </div>
               <div className="stat-box">
-                <div className="stat-val" style={{ color: 'var(--green)' }}>{correctAnswers}</div>
+                <div className="stat-val" style={{ color: 'var(--green-text)' }}>{correctAnswers}</div>
                 <div className="stat-lbl">Rätt</div>
               </div>
               <div className="stat-box">
-                <div className="stat-val" style={{ color: 'var(--accent)' }}>{totalScore}</div>
+                <div className="stat-val" style={{ color: 'var(--accent-text)' }}>{totalScore}</div>
                 <div className="stat-lbl">Poäng</div>
               </div>
             </>

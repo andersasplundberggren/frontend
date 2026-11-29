@@ -233,7 +233,7 @@ function ResultView({ guess, allSuspects, onClose, onLeave, T, report = [] }) {
               padding: '10px 14px', marginBottom: 16,
               background: 'var(--bg2)', borderRadius: '0 8px 8px 0',
             }}>
-              <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--accent)', marginBottom: 4 }}>Förklaring</div>
+              <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--accent-text)', marginBottom: 4 }}>Förklaring</div>
               <div style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6, fontStyle: 'italic' }}>{guess.explanation}</div>
             </div>
           )}

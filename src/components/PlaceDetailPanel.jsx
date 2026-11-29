@@ -48,7 +48,7 @@ export default function PlaceDetailPanel({ place, asgn, sess, prog, dist, unlock
         </div>
         <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border)', fontSize: 13, color: 'var(--text2)', display: 'flex', gap: 10 }}>
           <span>PLATS {place.stop_order + 1}</span>
-          {isVisited && <span style={{ color: 'var(--green)' }}>✓ Besökt</span>}
+          {isVisited && <span style={{ color: 'var(--green-text)' }}>✓ Besökt</span>}
           {d && <span>{fmtDist(d)} bort</span>}
         </div>
         {asgn.max_clues > 0 && visible.some(b => b.type === 'clue' && b.is_hidden) && (

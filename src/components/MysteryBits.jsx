@@ -29,7 +29,7 @@ export function EvidenceDetail({ text, small = false }) {
       style={{
         marginTop: 10, width: '100%', padding: small ? '6px 0' : '8px 0',
         background: 'rgba(59,130,246,.12)', border: '1px solid rgba(59,130,246,.35)',
-        borderRadius: 8, color: 'var(--blue)', fontWeight: 600, fontSize: small ? 12 : 13,
+        borderRadius: 8, color: 'var(--blue-text)', fontWeight: 600, fontSize: small ? 12 : 13,
         cursor: 'pointer', fontFamily: 'inherit',
       }}
     >

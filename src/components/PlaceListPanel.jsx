@@ -37,10 +37,10 @@ export default function PlaceListPanel({ places, prog, dist, unlocked, visited, 
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
                   {v
-                    ? <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--green)' }}>Besökt</span>
+                    ? <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--green-text)' }}>Besökt</span>
                     : !u
                     ? <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text2)' }}>Ordning</span>
-                    : d ? <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)' }}>{fmtDist(d)}</span>
+                    : d ? <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-text)' }}>{fmtDist(d)}</span>
                     : null}
                   <Icons.Chevron />
                 </div>

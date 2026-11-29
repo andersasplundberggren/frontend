@@ -144,12 +144,12 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
               <img src={evidenceImg} alt={b.title || 'Bevis'} style={{ width: '100%', display: 'block', maxHeight: 240, objectFit: 'cover', cursor: 'zoom-in' }} onClick={() => setZoomedSrc(evidenceImg)} />
             )}
             <div style={{ padding: 14 }}>
-              {b.evidence_label && <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: 4, background: 'rgba(59,130,246,.15)', color: 'var(--blue)', fontSize: 11, fontWeight: 700, marginBottom: 8 }}>{b.evidence_label}</span>}
+              {b.evidence_label && <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: 4, background: 'rgba(59,130,246,.15)', color: 'var(--blue-text)', fontSize: 11, fontWeight: 700, marginBottom: 8 }}>{b.evidence_label}</span>}
               {b.title && <div style={{ fontWeight: 700, fontSize: 15, marginBottom: b.body ? 6 : 0 }}>{b.title}</div>}
               {b.body && <div style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6 }}>{b.body}</div>}
               <EvidenceDetail text={b.evidence_detail} />
               {safeUrl(b.cta_url) && (
-                <a href={safeUrl(b.cta_url)} target="_blank" rel="noopener" style={{ display: 'inline-block', marginTop: 10, fontSize: 13, color: 'var(--blue)', textDecoration: 'underline' }}>
+                <a href={safeUrl(b.cta_url)} target="_blank" rel="noopener" style={{ display: 'inline-block', marginTop: 10, fontSize: 13, color: 'var(--blue-text)', textDecoration: 'underline' }}>
                   {b.cta_label || 'Granska närmare'} ↗
                 </a>
               )}
@@ -183,7 +183,7 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
                 )}
                 {b.suspect_alibi && (
                   <div>
-                    <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--blue)', marginBottom: 2 }}>Alibi</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--blue-text)', marginBottom: 2 }}>Alibi</div>
                     <div style={{ fontSize: 14, color: 'var(--text2)', fontStyle: 'italic' }}>{b.suspect_alibi}</div>
                   </div>
                 )}

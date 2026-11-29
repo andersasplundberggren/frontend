@@ -78,7 +78,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
               style={{
                 flex: 1, padding: '11px 4px', background: 'none', border: 'none',
                 fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                color: tab === key ? 'var(--accent)' : 'var(--text2)',
+                color: tab === key ? 'var(--accent-text)' : 'var(--text2)',
                 borderBottom: tab === key ? '2px solid var(--accent)' : '2px solid transparent',
               }}
             >{label}</button>
@@ -155,7 +155,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                     <div style={{ padding: 12 }}>
                       <div style={{ fontSize: 10, color: 'var(--text2)', marginBottom: 6 }}>Från: {b.placeTitle}</div>
                       {b.evidence_label && (
-                        <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: 4, background: 'rgba(59,130,246,.15)', color: 'var(--blue)', fontSize: 11, fontWeight: 700, marginBottom: 6 }}>{b.evidence_label}</span>
+                        <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: 4, background: 'rgba(59,130,246,.15)', color: 'var(--blue-text)', fontSize: 11, fontWeight: 700, marginBottom: 6 }}>{b.evidence_label}</span>
                       )}
                       {b.title && <div style={{ fontWeight: 600, fontSize: 13, marginBottom: b.body ? 4 : 0 }}>{b.title}</div>}
                       {b.body && <div style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.5 }}>{b.body}</div>}
