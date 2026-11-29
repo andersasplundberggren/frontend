@@ -72,7 +72,10 @@ html, body {
 
 /* Mapbox overrides */
 .mapboxgl-map { width: 100% !important; height: 100% !important; }
-.mapboxgl-ctrl-attrib { display: none !important; }
+/* Mapbox-loggan och upphovsrätten ligger ovanför rutorna längst ner.
+   --map-ui-bottom sätts av kartvyn efter rutornas höjd. */
+.mapboxgl-ctrl-bottom-left,
+.mapboxgl-ctrl-bottom-right { bottom: var(--map-ui-bottom, 0px) !important; }
 .mapboxgl-ctrl-group {
   background: var(--hud-bg) !important;
   border: 1px solid var(--border) !important;

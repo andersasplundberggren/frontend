@@ -90,6 +90,22 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
   // Persist settings
   useEffect(() => { LS.set('pp_settings', settings) }, [settings])
 
+  // Kartans nedre hörn (Mapbox-logga och upphovsrätt) ska ligga ovanför
+  // sammanfattningen och menyn längst ner, så att de syns.
+  useEffect(() => {
+    const els = () => [...document.querySelectorAll('.map-summary, .bottom-nav')]
+    const update = () => {
+      const tops = els().map(el => el.getBoundingClientRect().top)
+      const top = tops.length ? Math.min(...tops) : window.innerHeight
+      document.documentElement.style.setProperty('--map-ui-bottom', `${Math.max(0, window.innerHeight - top)}px`)
+    }
+    update()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    els().forEach(el => ro && ro.observe(el))
+    window.addEventListener('resize', update)
+    return () => { ro && ro.disconnect(); window.removeEventListener('resize', update) }
+  })
+
   // Keep posRef current for nav route fetch
   useEffect(() => { posRef.current = pos }, [pos])
 
