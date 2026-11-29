@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ZoomImage, Lightbox } from './Zoom'
 import { apiFetch } from '../lib/api'
 import { showToast } from '../lib/toast'
 import { Icons } from './Icons'
@@ -28,27 +29,6 @@ async function submitAnswer(sess, b, body) {
   return raw.data ?? raw
 }
 
-function Lightbox({ src, onClose }) {
-  return (
-    <div
-      onClick={onClose}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 9999,
-        background: 'rgba(0,0,0,.93)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: 16,
-      }}
-    >
-      <img
-        src={src}
-        onClick={e => e.stopPropagation()}
-        style={{ maxWidth: '100%', maxHeight: '100dvh', objectFit: 'contain', borderRadius: 6, touchAction: 'pinch-zoom' }}
-      />
-      <div style={{ position: 'absolute', top: 20, right: 20, width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 20, color: '#fff' }} onClick={onClose}>✕</div>
-    </div>
-  )
-}
-
 export default function ContentBlock({ block: b, asgn, sess, placeId, answer: ans, onAnswer, canAnswer, revealedClues, onRevealClue }) {
   const [zoomedSrc, setZoomedSrc] = useState(null)
 
@@ -64,12 +44,12 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
 
       case 'image':
         return b.media_url ? (
-          <div className="block" style={{ cursor: 'zoom-in' }} onClick={() => setZoomedSrc(b.media_url)}>
+          <div className="block">
             {b.title && <div style={{ fontSize: 13, color: 'var(--text2)', marginBottom: 6 }}>{b.title}</div>}
-            <img
-              src={b.media_url} alt={b.title || ''}
+            <ZoomImage
+              src={b.media_url} alt={b.title || ''} block
               style={{ width: '100%', borderRadius: 10, display: 'block', maxHeight: 280, objectFit: 'cover' }}
-              loading="lazy"
+              onZoom={() => setZoomedSrc(b.media_url)}
             />
           </div>
         ) : null
@@ -116,7 +96,7 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
           <div className="block" style={{ background: 'rgba(139,92,246,.06)', border: '1px solid rgba(139,92,246,.25)', borderRadius: 10, overflow: 'hidden' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14 }}>
               {witnessImg
-                ? <img src={witnessImg} alt={b.witness_name} style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, cursor: 'zoom-in' }} onClick={() => setZoomedSrc(witnessImg)} />
+                ? <ZoomImage src={witnessImg} alt={b.witness_name} style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onZoom={() => setZoomedSrc(witnessImg)} />
                 : <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(139,92,246,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18, color: '#a78bfa', flexShrink: 0 }}>{b.witness_name?.[0] || '?'}</div>
               }
               <div style={{ flex: 1 }}>
@@ -141,7 +121,7 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
         return (
           <div className="block" style={{ background: 'rgba(59,130,246,.06)', border: '1px solid rgba(59,130,246,.25)', borderRadius: 10, overflow: 'hidden' }}>
             {evidenceImg && (
-              <img src={evidenceImg} alt={b.title || 'Bevis'} style={{ width: '100%', display: 'block', maxHeight: 240, objectFit: 'cover', cursor: 'zoom-in' }} onClick={() => setZoomedSrc(evidenceImg)} />
+              <ZoomImage src={evidenceImg} alt={b.title || 'Bevis'} style={{ width: '100%', display: 'block', maxHeight: 240, objectFit: 'cover' }} block onZoom={() => setZoomedSrc(evidenceImg)} />
             )}
             <div style={{ padding: 14 }}>
               {b.evidence_label && <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: 4, background: 'rgba(59,130,246,.15)', color: 'var(--blue-text)', fontSize: 11, fontWeight: 700, marginBottom: 8 }}>{b.evidence_label}</span>}
@@ -164,7 +144,7 @@ export default function ContentBlock({ block: b, asgn, sess, placeId, answer: an
           <div className="block" style={{ background: 'rgba(220,38,38,.06)', border: '1px solid rgba(220,38,38,.25)', borderRadius: 10, overflow: 'hidden' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14 }}>
               {suspectImg
-                ? <img src={suspectImg} alt={b.suspect_name} style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, cursor: 'zoom-in' }} onClick={() => setZoomedSrc(suspectImg)} />
+                ? <ZoomImage src={suspectImg} alt={b.suspect_name} style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onZoom={() => setZoomedSrc(suspectImg)} />
                 : <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(220,38,38,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 20, color: '#ef4444', flexShrink: 0 }}>{b.suspect_name?.[0] || '?'}</div>
               }
               <div style={{ flex: 1 }}>

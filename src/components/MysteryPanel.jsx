@@ -3,6 +3,7 @@ import { LS } from '../lib/storage'
 import { apiFetch } from '../lib/api'
 import { ReliabilityBadge, EvidenceDetail } from './MysteryBits'
 import { detectiveCopy } from '../lib/copy'
+import { ZoomImage, Lightbox } from './Zoom'
 
 export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, revealClue, onClose }) {
   const [tab, setTab] = useState('notes')
@@ -55,12 +56,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
 
   return (
     <>
-      {zoomedSrc && (
-        <div onClick={() => setZoomedSrc(null)} style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,.93)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-          <img src={zoomedSrc} onClick={e => e.stopPropagation()} style={{ maxWidth: '100%', maxHeight: '100dvh', objectFit: 'contain', borderRadius: 6, touchAction: 'pinch-zoom' }} />
-          <div style={{ position: 'absolute', top: 20, right: 20, width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 20, color: '#fff' }} onClick={() => setZoomedSrc(null)}>✕</div>
-        </div>
-      )}
+      {zoomedSrc && <Lightbox src={zoomedSrc} onClose={() => setZoomedSrc(null)} />}
       <div className="sheet-overlay" onClick={onClose} />
       <div className="sheet" style={{ maxHeight: '88vh' }}>
         <div className="sheet-handle" />
@@ -120,7 +116,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                   <div key={b.id} style={{ margin: '0 16px 10px', background: 'rgba(139,92,246,.06)', border: '1px solid rgba(139,92,246,.25)', borderRadius: 10, overflow: 'hidden' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 12 }}>
                       {b.witness_image_url
-                        ? <img src={b.witness_image_url} alt={b.witness_name} style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, cursor: 'zoom-in' }} onClick={() => setZoomedSrc(b.witness_image_url)} />
+                        ? <ZoomImage src={b.witness_image_url} alt={b.witness_name} style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onZoom={() => setZoomedSrc(b.witness_image_url)} />
                         : <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(139,92,246,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 15, color: '#a78bfa', flexShrink: 0 }}>{b.witness_name?.[0] || '?'}</div>
                       }
                       <div style={{ flex: 1 }}>
@@ -150,7 +146,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                 {evidences.map(b => (
                   <div key={b.id} style={{ margin: '0 16px 10px', background: 'rgba(59,130,246,.06)', border: '1px solid rgba(59,130,246,.25)', borderRadius: 10, overflow: 'hidden' }}>
                     {(b.evidence_image_url || b.media_url) && (
-                      <img src={b.evidence_image_url || b.media_url} alt={b.title || 'Bevis'} style={{ width: '100%', display: 'block', maxHeight: 180, objectFit: 'cover', cursor: 'zoom-in' }} onClick={() => setZoomedSrc(b.evidence_image_url || b.media_url)} />
+                      <ZoomImage src={b.evidence_image_url || b.media_url} alt={b.title || 'Bevis'} style={{ width: '100%', display: 'block', maxHeight: 180, objectFit: 'cover' }} block onZoom={() => setZoomedSrc(b.evidence_image_url || b.media_url)} />
                     )}
                     <div style={{ padding: 12 }}>
                       <div style={{ fontSize: 10, color: 'var(--text2)', marginBottom: 6 }}>Från: {b.placeTitle}</div>
@@ -221,7 +217,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
                 <div style={{ fontSize: 11, color: 'var(--text2)', marginBottom: 8 }}>Från: {b.placeTitle}</div>
                 <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                   {b.suspect_image_url
-                    ? <img src={b.suspect_image_url} alt={b.suspect_name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, cursor: 'zoom-in' }} onClick={() => setZoomedSrc(b.suspect_image_url)} />
+                    ? <ZoomImage src={b.suspect_image_url} alt={b.suspect_name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} onZoom={() => setZoomedSrc(b.suspect_image_url)} />
                     : <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(220,38,38,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18, color: '#ef4444', flexShrink: 0 }}>
                         {b.suspect_name?.[0] || '?'}
                       </div>
