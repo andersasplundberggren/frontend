@@ -15,6 +15,9 @@ window.MAP = new mapboxgl.Map({
   center: [14.52, 59.33],
   zoom: 13,
   attributionControl: false,
+  // Skicka inga prestandamätningar till Mapbox. Kvar är bara det Mapbox
+  // kräver för debitering (kartladdningar och antal användare per månad).
+  performanceMetricsCollection: false,
 })
 
 window.MAP_MARKERS = {}
