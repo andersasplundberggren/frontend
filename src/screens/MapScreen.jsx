@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import mapboxgl from 'mapbox-gl'
 import { haversine, fmtDist } from '../lib/geo'
 import { getMap, resetMap, LIGHT, DARK } from '../lib/map'
+import { loadMap } from '../lib/mapbox'
 import { showToast } from '../lib/toast'
 import { LS } from '../lib/storage'
 import { Icons } from '../components/Icons'
@@ -112,8 +112,10 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
 
   // Init map
   useEffect(() => {
-    const map = getMap()
+    let map = null
+    let cancelled = false
     function onLoad() {
+      if (cancelled) return
       map.resize()
       mapReady.current = true
       setMapLoadCount(1)
@@ -122,9 +124,14 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
         map.flyTo({ center: [places[0].longitude, places[0].latitude], zoom: 14, duration: 0 })
       }
     }
-    if (map.isStyleLoaded()) setTimeout(onLoad, 50)
-    else map.once('load', onLoad)
-    return () => { mapReady.current = false }
+    // Kartan kan fortfarande laddas när kartvyn öppnas.
+    loadMap().then(m => {
+      if (cancelled) return
+      map = m
+      if (map.isStyleLoaded()) setTimeout(onLoad, 50)
+      else map.once('load', onLoad)
+    }).catch(() => {})
+    return () => { cancelled = true; mapReady.current = false }
   }, [])
 
   // Dark/light toggle
@@ -172,7 +179,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
     }
     const currentPos = posRef.current
     if (!currentPos) return
-    const token = mapboxgl.accessToken
+    const token = window.mapboxgl?.accessToken
     const url = `https://api.mapbox.com/directions/v5/mapbox/walking/${currentPos.lng},${currentPos.lat};${next.longitude},${next.latitude}?geometries=geojson&access_token=${token}`
     let cancelled = false
     fetch(url)
@@ -215,7 +222,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
         el.className = 'pm-wrap'
         el.innerHTML = `<div class="pm ${cls}"><span>${lbl}</span></div>`
         el.addEventListener('click', () => setPlace(p))
-        window.MAP_MARKERS[p.id] = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
+        window.MAP_MARKERS[p.id] = new window.mapboxgl.Marker({ element: el, anchor: 'bottom' })
           .setLngLat([p.longitude, p.latitude])
           .addTo(map)
       }
@@ -243,7 +250,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
     if (!map || !mapReady.current || !pos) return
     if (!window.USER_MARKER) {
       const el = document.createElement('div'); el.className = 'user-dot'
-      window.USER_MARKER = new mapboxgl.Marker({ element: el, anchor: 'center' })
+      window.USER_MARKER = new window.mapboxgl.Marker({ element: el, anchor: 'center' })
         .setLngLat([pos.lng, pos.lat]).addTo(map)
     } else {
       window.USER_MARKER.setLngLat([pos.lng, pos.lat])
