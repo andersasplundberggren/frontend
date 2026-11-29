@@ -4,6 +4,7 @@ import { Icons } from './Icons'
 import ContentBlock from './ContentBlock'
 import { showToast } from '../lib/toast'
 import { apiFetch } from '../lib/api'
+import Modal from './Modal'
 
 export default function PlaceDetailPanel({ place, asgn, sess, prog, dist, unlocked, near, onClose, onList, visit, answer, revealedClues, revealClue }) {
   const d = dist[place.id]
@@ -39,7 +40,7 @@ export default function PlaceDetailPanel({ place, asgn, sess, prog, dist, unlock
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet" style={{ maxHeight: '90vh' }}>
+      <Modal onClose={onClose} label={place.title} className="sheet" style={{ maxHeight: '90vh' }}>
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -89,7 +90,7 @@ export default function PlaceDetailPanel({ place, asgn, sess, prog, dist, unlock
             />
           ))}
         </div>
-      </div>
+      </Modal>
     </>
   )
 }

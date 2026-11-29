@@ -1,3 +1,5 @@
+import Modal from './Modal'
+
 // Meny för testläget (öppnas via den lila bannern). Bara synlig när appen
 // öppnats med en testlänk från admin – inget här sparas på servern.
 export default function TestMenu({ mode, setMode, onVisitAll, onRestart, onExit, onClose }) {
@@ -18,7 +20,7 @@ export default function TestMenu({ mode, setMode, onVisitAll, onRestart, onExit,
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} style={{ pointerEvents: 'auto' }} />
-      <div className="sheet" style={{ maxHeight: '80vh', pointerEvents: 'auto' }}>
+      <Modal onClose={onClose} label="Testläge" className="sheet" style={{ maxHeight: '80vh', pointerEvents: 'auto' }}>
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -42,7 +44,7 @@ export default function TestMenu({ mode, setMode, onVisitAll, onRestart, onExit,
             Avsluta testläget
           </button>
         </div>
-      </div>
+      </Modal>
     </>
   )
 }

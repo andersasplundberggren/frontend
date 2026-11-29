@@ -13,6 +13,7 @@ import MapSettingsPanel from '../components/MapSettingsPanel'
 import TestMenu from '../components/TestMenu'
 import { prefetchAssignmentImages } from '../lib/prefetch'
 import { isMysteryType, detectiveCopy } from '../lib/copy'
+import Modal from '../components/Modal'
 
 
 export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGuess, panel, setPanel, place, setPlace, onLeave, visit, answer, revealedClues, revealClue, online, preview, testMode, setTestMode, onTestRestart, onTestVisitAll, onTestExit }) {
@@ -400,7 +401,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
       {intro && asgn.description && (
         <>
           <div className="sheet-overlay" onClick={() => setIntro(false)} />
-          <div className="sheet" style={{ maxHeight: '75vh' }}>
+          <Modal onClose={() => setIntro(false)} label={asgn.title} className="sheet" style={{ maxHeight: '75vh' }}>
             <div className="sheet-handle" />
             <div className="sheet-header">
               <div style={{ width: 48 }} />
@@ -413,7 +414,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
             <div className="sheet-body" style={{ padding: '12px 16px 24px' }}>
               <div style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{asgn.description}</div>
             </div>
-          </div>
+          </Modal>
         </>
       )}
 
@@ -526,7 +527,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
       {/* Mystery completion card */}
       {showCompletion && mystery && !guess && (
         <div className="dialog-overlay" onClick={() => setShowCompletion(false)}>
-          <div className="dialog" style={{ textAlign: 'center' }} onClick={e => e.stopPropagation()}>
+          <Modal onClose={() => setShowCompletion(false)} label={T.allVisitedTitle} className="dialog" style={{ textAlign: 'center' }} onClick={e => e.stopPropagation()}>
             <div style={{ fontSize: 42, marginBottom: 10 }}>{T.emoji}</div>
             <h2 style={{ marginBottom: 8 }}>{T.allVisitedTitle}</h2>
             <p style={{ color: 'var(--text2)', fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
@@ -548,14 +549,14 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
                 Utforska vidare först
               </button>
             </div>
-          </div>
+          </Modal>
         </div>
       )}
 
       {/* Trail completion card */}
       {showTrailComplete && trail && (
         <div className="dialog-overlay" onClick={() => setShowTrailComplete(false)}>
-          <div className="dialog" style={{ textAlign: 'center' }} onClick={e => e.stopPropagation()}>
+          <Modal onClose={() => setShowTrailComplete(false)} label="Tipspromenaden klar" className="dialog" style={{ textAlign: 'center' }} onClick={e => e.stopPropagation()}>
             <div style={{ fontSize: 42, marginBottom: 10 }}>🏆</div>
             <h2 style={{ marginBottom: 8 }}>Tipspromenaden klar!</h2>
             <p style={{ color: 'var(--text2)', fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
@@ -577,14 +578,14 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
                 Utforska vidare
               </button>
             </div>
-          </div>
+          </Modal>
         </div>
       )}
 
       {/* Quit dialog */}
       {quit && (
         <div className="dialog-overlay">
-          <div className="dialog">
+          <Modal onClose={() => setQuit(false)} label="Avsluta uppdraget" className="dialog">
             {mystery && hasSuspects && !guess && vc === places.length && places.length > 0 ? (
               <>
                 <h2>{T.quitTitle}</h2>
@@ -624,7 +625,7 @@ export default function MapScreen({ asgn, sess, prog, dark, setDark, guess, onGu
                 </div>
               </>
             )}
-          </div>
+          </Modal>
         </div>
       )}
     </div>

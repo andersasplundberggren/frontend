@@ -4,6 +4,7 @@ import { apiFetch } from '../lib/api'
 import { ReliabilityBadge, EvidenceDetail } from './MysteryBits'
 import { detectiveCopy } from '../lib/copy'
 import { ZoomImage, Lightbox } from './Zoom'
+import Modal from './Modal'
 
 export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, revealClue, onClose }) {
   const [tab, setTab] = useState('notes')
@@ -58,7 +59,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
     <>
       {zoomedSrc && <Lightbox src={zoomedSrc} onClose={() => setZoomedSrc(null)} />}
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet" style={{ maxHeight: '88vh' }}>
+      <Modal onClose={onClose} label={detectiveCopy(asgn?.type).book} className="sheet" style={{ maxHeight: '88vh' }}>
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -241,7 +242,7 @@ export default function MysteryPanel({ asgn, sess, places, prog, revealedClues, 
             ))}
           </div>
         )}
-      </div>
+      </Modal>
     </>
   )
 }

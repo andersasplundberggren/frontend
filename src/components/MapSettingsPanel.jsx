@@ -1,8 +1,10 @@
+import Modal from './Modal'
+
 export default function MapSettingsPanel({ settings, onChange, onClose }) {
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet" style={{ maxHeight: '60vh' }}>
+      <Modal onClose={onClose} label="Kartinställningar" className="sheet" style={{ maxHeight: '60vh' }}>
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -23,7 +25,7 @@ export default function MapSettingsPanel({ settings, onChange, onClose }) {
             onToggle={() => onChange(s => ({ ...s, navRoute: !s.navRoute }))}
           />
         </div>
-      </div>
+      </Modal>
     </>
   )
 }

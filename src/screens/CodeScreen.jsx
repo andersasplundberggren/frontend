@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { apiFetch } from '../lib/api'
 import { LS } from '../lib/storage'
 import { getMap } from '../lib/map'
+import Modal from '../components/Modal'
 
 const GUIDE_STEPS = [
   {
@@ -40,7 +41,7 @@ function GuideSheet({ onClose }) {
         style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(0,0,0,0.5)', pointerEvents: 'all' }}
         onClick={onClose}
       />
-      <div style={{
+      <Modal onClose={onClose} label="Så fungerar appen" style={{
         position: 'fixed', left: 0, right: 0, bottom: 0,
         background: '#111827',
         borderRadius: '20px 20px 0 0',
@@ -88,7 +89,7 @@ function GuideSheet({ onClose }) {
             </div>
           ))}
         </div>
-      </div>
+      </Modal>
     </>
   )
 }

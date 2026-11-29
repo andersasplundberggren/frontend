@@ -308,6 +308,8 @@ html, body {
 /* Synlig fokusmarkering för tangentbord och textfält (WCAG 2.4.7).
    !important eftersom vissa fält har outline: none i sin egen stil. */
 :focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 2px; }
+/* Panelen själv får fokus när den öppnas, men ska inte se markerad ut. */
+[role="dialog"]:focus-visible { outline: none !important; }
 
 /* Form */
 .form-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text2); margin-bottom: 6px; display: block; }

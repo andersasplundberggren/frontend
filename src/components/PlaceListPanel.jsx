@@ -1,5 +1,6 @@
 import { fmtDist } from '../lib/geo'
 import { Icons } from './Icons'
+import Modal from './Modal'
 
 export default function PlaceListPanel({ places, prog, dist, unlocked, visited, asgn, onClose, onPlace }) {
   const vc = places.filter(p => visited(p.id)).length
@@ -8,7 +9,7 @@ export default function PlaceListPanel({ places, prog, dist, unlocked, visited, 
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet">
+      <Modal onClose={onClose} label={`Platser i ${asgn.title}`} className="sheet">
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -48,7 +49,7 @@ export default function PlaceListPanel({ places, prog, dist, unlocked, visited, 
             )
           })}
         </div>
-      </div>
+      </Modal>
     </>
   )
 }

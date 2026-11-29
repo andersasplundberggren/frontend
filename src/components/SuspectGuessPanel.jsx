@@ -4,6 +4,7 @@ import { submitGuess, finalReportQuestions } from '../lib/mystery'
 import ContentBlock from './ContentBlock'
 import { showToast } from '../lib/toast'
 import { detectiveCopy } from '../lib/copy'
+import Modal from './Modal'
 
 export default function SuspectGuessPanel({ places, sess, asgn, guess, onGuess, prog = {}, answer, onClose, onLeave }) {
   const allSuspects = places.flatMap(p =>
@@ -44,7 +45,7 @@ export default function SuspectGuessPanel({ places, sess, asgn, guess, onGuess, 
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet" style={{ maxHeight: '88vh' }}>
+      <Modal onClose={onClose} label={T.guessTitle} className="sheet" style={{ maxHeight: '88vh' }}>
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -109,7 +110,7 @@ export default function SuspectGuessPanel({ places, sess, asgn, guess, onGuess, 
             Hoppa över — visa svaret direkt
           </button>
         </div>
-      </div>
+      </Modal>
     </>
   )
 }
@@ -141,7 +142,7 @@ function FinalReportStep({ T, q, index, total, asgn, sess, answer, onClose }) {
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet" style={{ maxHeight: '88vh' }}>
+      <Modal onClose={onClose} label={T.reportTitle} className="sheet" style={{ maxHeight: '88vh' }}>
         <div className="sheet-handle" />
         <div className="sheet-header">
           <button className="sh-action" onClick={onClose}>Stäng</button>
@@ -155,7 +156,7 @@ function FinalReportStep({ T, q, index, total, asgn, sess, answer, onClose }) {
           <ContentBlock key={q.id} block={q} asgn={asgn} sess={sess} placeId={q.placeId}
             ans={null} canAnswer onAnswer={a => answer?.(q.placeId, q.id, a)} />
         </div>
-      </div>
+      </Modal>
     </>
   )
 }
@@ -166,7 +167,7 @@ function ResultView({ guess, allSuspects, onClose, onLeave, T, report = [] }) {
   return (
     <>
       <div className="sheet-overlay" onClick={onClose} />
-      <div className="sheet" style={{ maxHeight: '88vh' }}>
+      <Modal onClose={onClose} label="Resultat" className="sheet" style={{ maxHeight: '88vh' }}>
         <div className="sheet-handle" />
 
         <div className="sheet-body" style={{ padding: '24px 16px 8px', textAlign: 'center' }}>
@@ -250,7 +251,7 @@ function ResultView({ guess, allSuspects, onClose, onLeave, T, report = [] }) {
             Stanna kvar och utforska
           </button>
         </div>
-      </div>
+      </Modal>
     </>
   )
 }
