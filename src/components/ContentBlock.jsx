@@ -319,7 +319,7 @@ function SolutionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
           }}>
             {ans.solution_text}
           </div>
-          <div style={{ fontSize: 13, color: 'var(--text2)', textAlign: 'center' }}>
+          <div role="status" style={{ fontSize: 13, color: 'var(--text2)', textAlign: 'center' }}>
             {ans.pending ? '⏳ Sparat – skickas när du får täckning'
               : asgn.grading_mode === 'auto'
               ? ans.is_correct === true ? `✓ Rätt${pointsSuffix(asgn, ans.points)}`
@@ -426,7 +426,7 @@ function QuestionBlock({ b, asgn, sess, placeId, ans, onAnswer, canAnswer }) {
         </button>
       )}
       {done && (
-        <div style={{ marginTop: 10, fontSize: 13, color: 'var(--text2)', textAlign: 'center' }}>
+        <div role="status" style={{ marginTop: 10, fontSize: 13, color: 'var(--text2)', textAlign: 'center' }}>
           {ans.pending ? '⏳ Sparat – skickas när du får täckning'
             : asgn.grading_mode === 'auto'
             ? ans.is_correct === true ? `✓ Rätt${pointsSuffix(asgn, ans.points)}`
